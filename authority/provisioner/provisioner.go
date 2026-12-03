@@ -209,6 +209,11 @@ const (
 	TypeSCEP Type = 10
 	// TypeNebula is used to indicate the Nebula provisioners
 	TypeNebula Type = 11
+
+	// TypePVE is used to indicate the PVE (Proxmox VE, pve-imds)
+	// provisioners. This type is a fork addition; its number is kept well
+	// clear of upstream's next values.
+	TypePVE Type = 100
 )
 
 // String returns the string representation of the type.
@@ -236,6 +241,8 @@ func (t Type) String() string {
 		return "SCEP"
 	case TypeNebula:
 		return "Nebula"
+	case TypePVE:
+		return "PVE"
 	default:
 		return ""
 	}
@@ -333,6 +340,8 @@ func (l *List) UnmarshalJSON(data []byte) error {
 			p = &SCEP{}
 		case "nebula":
 			p = &Nebula{}
+		case "pve":
+			p = &PVE{}
 		default:
 			// Skip unsupported provisioners. A client using this method may be
 			// compiled with a version of smallstep/certificates that does not
