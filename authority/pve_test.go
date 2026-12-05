@@ -125,7 +125,7 @@ func TestPVEProvisioner_EndToEnd(t *testing.T) {
 		"pool":     "relay",
 		"services": []string{"relay.anycast"},
 		"cnf":      map[string]string{"x5rt#S256": base64.RawURLEncoding.EncodeToString(sum[:])},
-	}).CompactSerialize()
+	}).Serialize()
 	require.NoError(t, err)
 
 	ctx := provisioner.NewContextWithMethod(context.Background(), provisioner.SignMethod)
