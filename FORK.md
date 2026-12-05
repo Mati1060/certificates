@@ -14,6 +14,7 @@ cluster, which prove who they are with an identity token from our
 | `authority/provisioner/pve_test.go`, `authority/pve_test.go` | New: unit tests and an end-to-end issuance through the authority |
 | `authority/provisioner/provisioner.go` | `TypePVE = 100`, its name, and the `"pve"` case in the list decoder |
 | `FORK.md` | This file |
+| `.github/workflows/mirror.yaml` | New: pushes every branch and tag to git.mati1060.com on each push |
 
 The type number 100 is written into each certificate's step extension; it is far from
 upstream's next values.
@@ -139,8 +140,13 @@ Until `x5c` and `cnf` exist, every token is refused.
 
 ## Packaging and deployment
 
-- **Source:** GitHub is the source of truth, so syncing with upstream stays easy. A Forgejo
-  pull mirror of this repository feeds the builds, so they don't depend on GitHub being up.
+- **Source:** GitHub is the source of truth, so syncing with upstream stays easy. The
+  `mirror` workflow pushes all branches and tags to `git.mati1060.com/Mati1060/certificates`
+  on every push (deletions included), the same way pve-imds is mirrored, so builds don't
+  depend on GitHub being up. It needs the `MIRROR_USERNAME` and `MIRROR_TOKEN` repository
+  secrets, and the Forgejo repository must be a normal repository, not a pull mirror. GitHub
+  only runs it for a push to a branch that holds the workflow, so keep the commit on each
+  `pve/<tag>` branch; a manual run from `master` mirrors everything.
 - **Package:** a `packaging/step-ca-deb` repository on the pattern of `pve-imds-deb` builds
   the tagged fork with `CGO_ENABLED=0` and publishes it to the Forgejo Debian registry.
   Version `0.30.2+pve1-1` sorts above upstream `0.30.2` and below `0.30.3`. The package should
