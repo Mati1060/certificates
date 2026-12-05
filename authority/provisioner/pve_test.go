@@ -213,7 +213,7 @@ func (c *pveTestCluster) token(node string, csr *x509.CertificateRequest, mod ..
 	if tok.cnf != "" {
 		claims["cnf"] = map[string]string{"x5rt#S256": tok.cnf}
 	}
-	raw, err := jose.Signed(sig).Claims(claims).CompactSerialize()
+	raw, err := jose.Signed(sig).Claims(claims).Serialize()
 	require.NoError(t, err)
 	return raw
 }
